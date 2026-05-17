@@ -1,0 +1,17 @@
+<!doctype html><html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" layout:decorate="~{layout/base}">
+<head><title>Apply</title></head><body>
+<main layout:fragment="content" class="space-y-6">
+    <div><p class="text-sm font-semibold uppercase tracking-wide text-indigo-600">Apply</p><h1 class="mt-2 text-3xl font-bold" th:text="${job.title()}">Job</h1></div>
+    <form th:action="@{/candidate/jobs/{id}/apply(id=${job.id()})}" method="post" enctype="multipart/form-data" class="rounded-xl border bg-white p-6 space-y-6">
+        <div class="grid gap-4 md:grid-cols-4">
+            <input name="yearsExperience" type="number" min="0" placeholder="Years experience" class="rounded-lg border px-3 py-2">
+            <input name="currentSalary" type="number" step="0.01" placeholder="Current salary" class="rounded-lg border px-3 py-2">
+            <input name="expectedSalary" type="number" step="0.01" placeholder="Expected salary" class="rounded-lg border px-3 py-2">
+            <input name="noticePeriodDays" type="number" placeholder="Notice days" class="rounded-lg border px-3 py-2">
+        </div>
+        <select name="source" class="rounded-lg border px-3 py-2"><option th:each="source : ${sources}" th:value="${source}" th:text="${source}"></option></select>
+        <input name="resume" type="file" accept=".pdf,.docx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document" class="block w-full rounded-lg border p-4">
+        <textarea name="coverLetter" rows="6" placeholder="Cover letter" class="w-full rounded-lg border px-3 py-2"></textarea>
+        <button class="rounded-xl bg-indigo-600 px-4 py-3 font-semibold text-white">Submit application</button>
+    </form>
+</main></body></html>

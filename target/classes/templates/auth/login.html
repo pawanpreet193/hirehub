@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign in | HireHub</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = { theme: { extend: { fontFamily: { sans: ['Inter', 'sans-serif'] } } } };
+    </script>
+</head>
+<body class="min-h-screen bg-slate-50 font-sans text-slate-900">
+<main class="grid min-h-screen lg:grid-cols-[1.05fr_.95fr]">
+    <section class="relative hidden overflow-hidden bg-indigo-700 px-12 py-14 text-white lg:flex lg:flex-col lg:justify-between">
+        <div class="absolute inset-0 bg-[radial-gradient(circle_at_20%_20%,rgba(255,255,255,.22),transparent_32%),linear-gradient(135deg,#4F46E5,#7C3AED_55%,#111827)]"></div>
+        <div class="relative">
+            <div class="mb-16 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-white/15 text-xl font-black ring-1 ring-white/20">H</div>
+            <h1 class="max-w-xl text-5xl font-extrabold leading-tight">HireHub</h1>
+            <p class="mt-5 max-w-lg text-lg leading-8 text-indigo-100">A sharper operating system for hiring teams, interviewers, and candidates moving through real pipelines.</p>
+        </div>
+        <div class="relative grid max-w-xl grid-cols-3 gap-4">
+            <div class="rounded-2xl bg-white/12 p-5 ring-1 ring-white/15">
+                <div class="text-3xl font-bold">5</div>
+                <div class="mt-1 text-sm text-indigo-100">Role workspaces</div>
+            </div>
+            <div class="rounded-2xl bg-white/12 p-5 ring-1 ring-white/15">
+                <div class="text-3xl font-bold">JWT</div>
+                <div class="mt-1 text-sm text-indigo-100">Secure sessions</div>
+            </div>
+            <div class="rounded-2xl bg-white/12 p-5 ring-1 ring-white/15">
+                <div class="text-3xl font-bold">ATS</div>
+                <div class="mt-1 text-sm text-indigo-100">Workflow ready</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="flex items-center justify-center px-6 py-12 sm:px-10">
+        <div class="w-full max-w-md">
+            <div class="mb-10 lg:hidden">
+                <div class="mb-5 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-indigo-600 text-xl font-black text-white">H</div>
+                <h1 class="text-3xl font-extrabold">HireHub</h1>
+            </div>
+            <div class="mb-8">
+                <p class="text-sm font-semibold uppercase tracking-wide text-indigo-600">Welcome back</p>
+                <h2 class="mt-2 text-3xl font-bold">Sign in to your workspace</h2>
+            </div>
+
+            <div th:if="${error}" class="mb-5 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700" th:text="${error}"></div>
+            <div th:if="${success}" class="mb-5 rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-700" th:text="${success}"></div>
+            <div th:if="${param.logout}" class="mb-5 rounded-lg border border-slate-200 bg-white px-4 py-3 text-sm text-slate-600">You have been signed out.</div>
+
+            <form th:action="@{/auth/login}" method="post" th:object="${loginRequest}" class="space-y-5">
+                <label class="block">
+                    <span class="text-sm font-medium text-slate-700">Email</span>
+                    <input th:field="*{email}" type="email" autocomplete="email" required
+                           class="mt-2 w-full rounded-xl border border-slate-300 bg-white px-4 py-3 outline-none transition focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100">
+                </label>
+                <label class="block">
+                    <span class="text-sm font-medium text-slate-700">Password</span>
+                    <input th:field="*{password}" type="password" autocomplete="current-password" required
+                           class="mt-2 w-full rounded-xl border border-slate-300 bg-white px-4 py-3 outline-none transition focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100">
+                </label>
+                <div class="flex items-center justify-between text-sm">
+                    <label class="inline-flex items-center gap-2 text-slate-600">
+                        <input th:field="*{rememberMe}" type="checkbox" class="h-4 w-4 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500">
+                        Remember me
+                    </label>
+                    <a th:href="@{/auth/forgot-password}" class="font-medium text-indigo-600 hover:text-indigo-700">Forgot password?</a>
+                </div>
+                <button class="w-full rounded-xl bg-indigo-600 px-4 py-3 font-semibold text-white shadow-lg shadow-indigo-600/20 transition hover:bg-indigo-700 focus:outline-none focus:ring-4 focus:ring-indigo-200">
+                    Sign in
+                </button>
+            </form>
+            <p class="mt-8 text-center text-sm text-slate-600">
+                Candidate?
+                <a th:href="@{/auth/register}" class="font-semibold text-indigo-600 hover:text-indigo-700">Create an account</a>
+            </p>
+        </div>
+    </section>
+</main>
+</body>
+</html>

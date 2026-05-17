@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" layout:decorate="~{layout/base}">
+<head><title>Interviews</title></head>
+<body>
+<main layout:fragment="content" class="space-y-6">
+    <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+        <div><p class="text-sm font-semibold uppercase tracking-wide text-indigo-600">Interviews</p><h1 class="mt-2 text-3xl font-bold">Interview schedule</h1></div>
+        <a th:href="@{/interviews/calendar}" class="rounded-xl border border-slate-300 px-4 py-3 text-sm font-semibold">Calendar View</a>
+    </div>
+    <div th:if="${success}" class="rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-700" th:text="${success}"></div>
+    <section th:replace="~{interviews/schedule-modal :: scheduleModal}"></section>
+    <section class="overflow-hidden rounded-xl border border-slate-200 bg-white">
+        <table class="min-w-full divide-y divide-slate-200 text-sm">
+            <thead class="bg-slate-50 text-left text-xs font-semibold uppercase tracking-wide text-slate-500">
+            <tr><th class="px-6 py-3">Candidate</th><th class="px-6 py-3">Job</th><th class="px-6 py-3">Type</th><th class="px-6 py-3">Date/Time</th><th class="px-6 py-3">Status</th><th class="px-6 py-3">Actions</th></tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100">
+            <tr th:each="interview : ${interviews}">
+                <td class="px-6 py-4 font-semibold" th:text="${interview.application.candidate.fullName}">Candidate</td>
+                <td class="px-6 py-4" th:text="${interview.application.jobPosting.title}">Job</td>
+                <td class="px-6 py-4" th:text="${interview.interviewType}">VIDEO</td>
+                <td class="px-6 py-4" th:text="${interview.scheduledAt}">Time</td>
+                <td class="px-6 py-4"><span class="stage-pill stage-screening" th:text="${interview.status}">SCHEDULED</span></td>
+                <td class="px-6 py-4">
+                    <div class="flex flex-wrap gap-2">
+                        <form th:action="@{/interviews/{id}/complete(id=${interview.id})}" method="post"><button class="rounded-lg bg-emerald-600 px-3 py-1.5 font-semibold text-white">Complete</button></form>
+                        <form th:action="@{/interviews/{id}/cancel(id=${interview.id})}" method="post"><input type="hidden" name="reason" value="Cancelled from list"><button class="rounded-lg border border-red-300 px-3 py-1.5 font-semibold text-red-700">Cancel</button></form>
+                    </div>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </section>
+</main>
+</body>
+</html>

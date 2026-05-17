@@ -1,0 +1,4 @@
+-------------------------------------------------------------------------------
+Test set: com.hirehub.service.WorkflowServiceTest
+-------------------------------------------------------------------------------
+Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 5.297 s -- in com.hirehub.service.WorkflowServiceTest

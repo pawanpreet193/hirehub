@@ -1,0 +1,27 @@
+<div xmlns:th="http://www.thymeleaf.org" th:fragment="scheduleModal" id="scheduleModal" class="rounded-xl border border-slate-200 bg-white p-6">
+    <h2 class="text-lg font-bold">Schedule Interview</h2>
+    <form th:action="@{/interviews}" method="post" class="mt-5 grid gap-4">
+        <label class="block">
+            <span class="text-sm font-medium">Application</span>
+            <select name="applicationId" required class="mt-2 w-full rounded-lg border px-3 py-2">
+                <option value="">Select application</option>
+                <option th:each="app : ${applications}" th:value="${app.id}" th:text="${app.candidate.fullName + ' · ' + app.jobPosting.title}"></option>
+            </select>
+        </label>
+        <label class="block">
+            <span class="text-sm font-medium">Interviewers</span>
+            <select name="interviewerIds" multiple required class="mt-2 h-28 w-full rounded-lg border px-3 py-2">
+                <option th:each="interviewer : ${interviewers}" th:value="${interviewer.id}" th:text="${interviewer.fullName + ' · ' + interviewer.role}"></option>
+            </select>
+        </label>
+        <div class="grid gap-4 sm:grid-cols-3">
+            <label class="block"><span class="text-sm font-medium">Type</span><select name="interviewType" class="mt-2 w-full rounded-lg border px-3 py-2"><option th:each="type : ${types}" th:value="${type}" th:text="${type}"></option></select></label>
+            <label class="block"><span class="text-sm font-medium">Scheduled at</span><input name="scheduledAt" placeholder="2026-05-20T10:00:00Z" required class="mt-2 w-full rounded-lg border px-3 py-2"></label>
+            <label class="block"><span class="text-sm font-medium">Duration</span><input name="durationMinutes" type="number" value="60" required class="mt-2 w-full rounded-lg border px-3 py-2"></label>
+        </div>
+        <label class="block"><span class="text-sm font-medium">Location or link</span><input name="locationOrLink" class="mt-2 w-full rounded-lg border px-3 py-2"></label>
+        <label class="block"><span class="text-sm font-medium">Notes</span><textarea name="notes" rows="3" class="mt-2 w-full rounded-lg border px-3 py-2"></textarea></label>
+        <div class="rounded-lg bg-indigo-50 p-4 text-sm text-indigo-800">Preview: candidate and interviewers receive a calendar invite with role, time, location, and interview notes.</div>
+        <button class="rounded-xl bg-indigo-600 px-4 py-3 font-semibold text-white">Schedule Interview</button>
+    </form>
+</div>

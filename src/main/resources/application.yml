@@ -1,0 +1,67 @@
+spring:
+  application:
+    name: hirehub
+  datasource:
+    url: ${DATABASE_URL:jdbc:postgresql://localhost:5432/hirehub}
+    username: ${DATABASE_USERNAME:hirehub}
+    password: ${DATABASE_PASSWORD:hirehub}
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      minimum-idle: ${DB_POOL_MIN_IDLE:5}
+      maximum-pool-size: ${DB_POOL_MAX_SIZE:20}
+      connection-timeout: ${DB_CONNECTION_TIMEOUT:30000}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+        jdbc:
+          time_zone: UTC
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+      password: ${REDIS_PASSWORD:}
+  mail:
+    host: ${MAIL_HOST:localhost}
+    port: ${MAIL_PORT:1025}
+    username: ${MAIL_USERNAME:}
+    password: ${MAIL_PASSWORD:}
+
+server:
+  port: ${PORT:8080}
+  servlet:
+    session:
+      cookie:
+        http-only: true
+        secure: ${COOKIE_SECURE:false}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      show-details: when_authorized
+
+app:
+  jwt:
+    secret: ${JWT_SECRET:change-me-change-me-change-me-change-me-32}
+    expiration-seconds: ${JWT_EXPIRATION_SECONDS:86400}
+  aws:
+    region: ${AWS_REGION:us-east-1}
+    s3-bucket: ${AWS_S3_BUCKET:hirehub-dev}
+    ses-from-email: ${AWS_SES_FROM_EMAIL:no-reply@hirehub.local}
+  redis:
+    session-prefix: ${REDIS_SESSION_PREFIX:hirehub:sessions}
+  mail:
+    from-name: ${MAIL_FROM_NAME:HireHub}
+  base-url: ${APP_BASE_URL:http://localhost:8080}
+  uploads:
+    max-resume-size-bytes: ${MAX_RESUME_SIZE_BYTES:5242880}

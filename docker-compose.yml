@@ -1,0 +1,32 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: hirehub
+      POSTGRES_USER: hirehub
+      POSTGRES_PASSWORD: hirehub
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+  app:
+    build: .
+    depends_on:
+      - postgres
+      - redis
+    environment:
+      DATABASE_URL: jdbc:postgresql://postgres:5432/hirehub
+      DATABASE_USERNAME: hirehub
+      DATABASE_PASSWORD: hirehub
+      REDIS_HOST: redis
+      JWT_SECRET: change-me-change-me-change-me-change-me-32
+      AWS_REGION: us-east-1
+      AWS_S3_BUCKET: hirehub-dev
+    ports:
+      - "8080:8080"
+volumes:
+  postgres-data:

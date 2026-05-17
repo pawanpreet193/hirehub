@@ -1,0 +1,21 @@
+<!doctype html><html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" layout:decorate="~{layout/base}">
+<head><title>Offers</title></head><body>
+<main layout:fragment="content" class="space-y-6">
+    <div class="flex justify-between gap-4"><div><p class="text-sm font-semibold uppercase tracking-wide text-indigo-600">Offers</p><h1 class="mt-2 text-3xl font-bold">Offer management</h1></div><a th:href="@{/hr/offers/create}" class="rounded-xl bg-indigo-600 px-4 py-3 text-sm font-semibold text-white">Create Offer</a></div>
+    <div th:if="${success}" class="rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-700" th:text="${success}"></div>
+    <section class="overflow-hidden rounded-xl border bg-white">
+        <table class="min-w-full divide-y text-sm">
+            <thead class="bg-slate-50 text-left text-xs uppercase tracking-wide text-slate-500"><tr><th class="px-6 py-3">Candidate</th><th class="px-6 py-3">Job</th><th class="px-6 py-3">Salary</th><th class="px-6 py-3">Status</th><th class="px-6 py-3">Valid Until</th><th class="px-6 py-3">Actions</th></tr></thead>
+            <tbody class="divide-y">
+            <tr th:each="offer : ${offers}">
+                <td class="px-6 py-4 font-semibold" th:text="${offer.application.candidate.fullName}">Candidate</td>
+                <td class="px-6 py-4" th:text="${offer.application.jobPosting.title}">Job</td>
+                <td class="px-6 py-4" th:text="${offer.baseSalary}">0</td>
+                <td class="px-6 py-4"><span class="stage-pill stage-offer" th:text="${offer.status}">DRAFT</span></td>
+                <td class="px-6 py-4" th:text="${offer.validUntil}">Date</td>
+                <td class="px-6 py-4"><div class="flex gap-2"><form th:action="@{/hr/offers/{id}/send(id=${offer.id})}" method="post"><button class="rounded-lg bg-indigo-600 px-3 py-1.5 font-semibold text-white">Send</button></form><form th:action="@{/hr/offers/{id}/withdraw(id=${offer.id})}" method="post"><button class="rounded-lg border px-3 py-1.5 font-semibold">Withdraw</button></form></div></td>
+            </tr>
+            </tbody>
+        </table>
+    </section>
+</main></body></html>

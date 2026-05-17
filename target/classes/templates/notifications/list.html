@@ -1,0 +1,14 @@
+<!doctype html><html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" layout:decorate="~{layout/base}">
+<head><title>Notifications</title></head><body>
+<main layout:fragment="content" class="space-y-6">
+    <div><p class="text-sm font-semibold uppercase tracking-wide text-indigo-600">Notifications</p><h1 class="mt-2 text-3xl font-bold">Notification center</h1></div>
+    <section class="rounded-xl border bg-white">
+        <div class="divide-y">
+            <article th:each="notification : ${notifications.content}" class="px-6 py-4" th:classappend="${notification.read} ? '' : ' bg-indigo-50'">
+                <p class="font-semibold" th:text="${notification.title}">Title</p>
+                <p class="mt-1 text-sm text-slate-600" th:text="${notification.message}">Message</p>
+                <p class="mt-2 text-xs text-slate-500" th:text="${notification.createdAt}">Time</p>
+            </article>
+        </div>
+    </section>
+</main></body></html>

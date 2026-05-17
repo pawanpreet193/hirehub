@@ -1,0 +1,43 @@
+<aside xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+       th:fragment="sidebar"
+       id="sidebar"
+       class="sidebar fixed inset-y-0 left-0 z-40 w-64 -translate-x-full border-r border-slate-200 bg-white transition lg:static lg:translate-x-0">
+    <div class="flex h-16 items-center gap-3 border-b border-slate-200 px-5">
+        <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-600 font-black text-white">H</div>
+        <span class="sidebar-label font-display text-xl font-bold">HireHub</span>
+    </div>
+    <nav class="space-y-1 p-3 text-sm font-medium">
+        <a sec:authorize="hasRole('HR_MANAGER')" th:href="@{/hr/dashboard}" class="nav-item">Dashboard</a>
+        <a sec:authorize="hasRole('HR_MANAGER')" th:href="@{/hr/jobs}" class="nav-item">Job Postings</a>
+        <a sec:authorize="hasRole('HR_MANAGER')" th:href="@{/hr/applications}" class="nav-item">All Applications</a>
+        <a sec:authorize="hasRole('HR_MANAGER')" th:href="@{/hr/candidates}" class="nav-item">Candidates</a>
+        <a sec:authorize="hasRole('HR_MANAGER')" th:href="@{/interviews}" class="nav-item">Interviews</a>
+        <a sec:authorize="hasRole('HR_MANAGER')" th:href="@{/hr/offers}" class="nav-item">Offers</a>
+        <a sec:authorize="hasRole('HR_MANAGER')" th:href="@{/hr/team}" class="nav-item">Team Management</a>
+        <a sec:authorize="hasRole('HR_MANAGER')" th:href="@{/hr/analytics/dashboard}" class="nav-item">Analytics</a>
+        <a sec:authorize="hasRole('HR_MANAGER')" th:href="@{/hr/settings}" class="nav-item">Settings</a>
+
+        <a sec:authorize="hasRole('RECRUITER')" th:href="@{/recruiter/dashboard}" class="nav-item">Dashboard</a>
+        <a sec:authorize="hasRole('RECRUITER')" th:href="@{/recruiter/jobs}" class="nav-item">My Job Postings</a>
+        <a sec:authorize="hasRole('RECRUITER')" th:href="@{/recruiter/applications}" class="nav-item">Applications</a>
+        <a sec:authorize="hasRole('RECRUITER')" th:href="@{/recruiter/candidates}" class="nav-item">Candidates</a>
+        <a sec:authorize="hasRole('RECRUITER')" th:href="@{/interviews}" class="nav-item">Interviews</a>
+        <a sec:authorize="hasRole('RECRUITER')" th:href="@{/recruiter/offers}" class="nav-item">Offers</a>
+
+        <a sec:authorize="hasRole('HIRING_MANAGER')" th:href="@{/hiring-manager/dashboard}" class="nav-item">Dashboard</a>
+        <a sec:authorize="hasRole('HIRING_MANAGER')" th:href="@{/hiring-manager/jobs}" class="nav-item">Job Postings</a>
+        <a sec:authorize="hasRole('HIRING_MANAGER')" th:href="@{/hiring-manager/applications}" class="nav-item">Applications</a>
+        <a sec:authorize="hasRole('HIRING_MANAGER')" th:href="@{/interviews}" class="nav-item">Interviews</a>
+        <a sec:authorize="hasRole('HIRING_MANAGER')" th:href="@{/hiring-manager/analytics}" class="nav-item">Analytics</a>
+
+        <a sec:authorize="hasRole('INTERVIEWER')" th:href="@{/interviewer/dashboard}" class="nav-item">Dashboard</a>
+        <a sec:authorize="hasRole('INTERVIEWER')" th:href="@{/interviewer/interviews}" class="nav-item">My Interviews</a>
+        <a sec:authorize="hasRole('INTERVIEWER')" th:href="@{/interviewer/scorecards}" class="nav-item">Scorecards</a>
+
+        <a sec:authorize="hasRole('CANDIDATE')" th:href="@{/candidate/dashboard}" class="nav-item">Dashboard</a>
+        <a sec:authorize="hasRole('CANDIDATE')" th:href="@{/candidate/jobs}" class="nav-item">Browse Jobs</a>
+        <a sec:authorize="hasRole('CANDIDATE')" th:href="@{/candidate/applications}" class="nav-item">My Applications</a>
+        <a sec:authorize="hasRole('CANDIDATE')" th:href="@{/candidate/interviews}" class="nav-item">My Interviews</a>
+        <a sec:authorize="hasRole('CANDIDATE')" th:href="@{/candidate/offers}" class="nav-item">Offers</a>
+    </nav>
+</aside>

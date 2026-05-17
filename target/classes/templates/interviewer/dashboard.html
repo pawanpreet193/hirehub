@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" layout:decorate="~{layout/base}">
+<head><title>Interviewer Dashboard</title></head>
+<body>
+<main layout:fragment="content" class="space-y-6">
+    <div>
+        <p class="text-sm font-semibold uppercase tracking-wide text-indigo-600">Interviewer</p>
+        <h1 class="mt-2 text-3xl font-bold">My interviews and scorecards</h1>
+    </div>
+    <div th:if="${success}" class="rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-700" th:text="${success}"></div>
+    <section class="rounded-xl border border-slate-200 bg-white">
+        <div class="border-b border-slate-200 px-6 py-4"><h2 class="text-lg font-bold">Assigned interviews</h2></div>
+        <div class="divide-y divide-slate-100">
+            <article th:each="interview : ${interviews}" class="flex flex-col justify-between gap-4 px-6 py-4 sm:flex-row sm:items-center">
+                <div>
+                    <p class="font-semibold" th:text="${interview.application.candidate.fullName}">Candidate</p>
+                    <p class="text-sm text-slate-500"><span th:text="${interview.application.jobPosting.title}">Job</span> · <span th:text="${interview.interviewType}">Type</span> · <span th:text="${interview.scheduledAt}">Date</span></p>
+                </div>
+                <a th:href="@{/scorecards/interview/{id}(id=${interview.id})}" class="rounded-lg bg-indigo-600 px-3 py-2 text-sm font-semibold text-white">Scorecard</a>
+            </article>
+        </div>
+    </section>
+</main>
+</body>
+</html>

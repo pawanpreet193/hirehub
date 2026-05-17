@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" layout:decorate="~{layout/base}">
+<head><title>Candidates</title></head>
+<body>
+<main layout:fragment="content" class="space-y-6">
+    <div>
+        <p class="text-sm font-semibold uppercase tracking-wide text-indigo-600">Recruiter</p>
+        <h1 class="mt-2 text-3xl font-bold">Candidates</h1>
+    </div>
+    <form th:action="@{/recruiter/candidates}" method="get" class="rounded-xl border bg-white p-4">
+        <input name="q" th:value="${q}" placeholder="Search by name or email" class="w-full rounded-xl border px-4 py-3">
+    </form>
+    <section class="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+        <article th:each="candidate : ${candidates}" class="rounded-xl border border-slate-200 bg-white p-5 card-hover">
+            <div class="flex items-start gap-4">
+                <div class="flex h-12 w-12 items-center justify-center rounded-full bg-indigo-100 font-black text-indigo-700" th:text="${#strings.substring(candidate.fullName(),0,1)}">C</div>
+                <div class="min-w-0">
+                    <a th:href="@{/recruiter/candidates/{id}(id=${candidate.id()})}" class="font-bold text-slate-900 hover:text-indigo-600" th:text="${candidate.fullName()}">Candidate</a>
+                    <p class="truncate text-sm text-slate-500" th:text="${candidate.email()}">email</p>
+                </div>
+            </div>
+            <div class="mt-4 flex flex-wrap gap-2">
+                <span th:each="skill : ${candidate.skills()}" class="rounded-full bg-slate-100 px-2.5 py-1 text-xs font-semibold text-slate-600" th:text="${skill}">Skill</span>
+            </div>
+            <div class="mt-4 flex justify-between text-sm text-slate-500">
+                <span th:text="${candidate.yearsExperience()} == null ? 'Experience unknown' : ${candidate.yearsExperience()} + ' years'">Experience</span>
+                <span th:text="${candidate.applicationCount()} + ' applications'">0 applications</span>
+            </div>
+        </article>
+    </section>
+</main>
+</body>
+</html>

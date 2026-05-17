@@ -1,0 +1,7 @@
+<!doctype html><html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" layout:decorate="~{layout/base}">
+<head><title>Application Detail</title></head><body>
+<main layout:fragment="content" class="space-y-6">
+    <a th:href="@{/candidate/applications}" class="text-sm font-semibold text-indigo-600">Back</a>
+    <section class="rounded-xl border bg-white p-6"><h1 class="text-2xl font-bold" th:text="${application.jobTitle()}">Job</h1><p class="mt-2"><span class="stage-pill stage-screening" th:text="${application.currentStage()}">Stage</span></p></section>
+    <section class="rounded-xl border bg-white p-6"><h2 class="font-bold">Timeline</h2><div class="mt-4 space-y-4"><div th:each="h : ${application.history()}" class="border-l-2 border-indigo-100 pl-4"><p class="font-semibold" th:text="${h.toStage()}">Stage</p><p class="text-sm text-slate-500" th:text="${h.createdAt()}">Date</p></div></div></section>
+</main></body></html>
