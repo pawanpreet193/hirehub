@@ -1,18 +1,5 @@
 CREATE EXTENSION IF NOT EXISTS pgcrypto;
 
-CREATE TYPE user_role AS ENUM ('HR_MANAGER','RECRUITER','HIRING_MANAGER','INTERVIEWER','CANDIDATE');
-CREATE TYPE application_stage AS ENUM ('APPLIED','SCREENING','TECHNICAL_ROUND_1','TECHNICAL_ROUND_2','HR_INTERVIEW','OFFER_GENERATED','OFFER_ACCEPTED','OFFER_REJECTED','REJECTED','WITHDRAWN','HIRED');
-CREATE TYPE interview_type AS ENUM ('PHONE','VIDEO','IN_PERSON','TECHNICAL','CASE_STUDY');
-CREATE TYPE offer_status AS ENUM ('DRAFT','SENT','ACCEPTED','DECLINED','EXPIRED','WITHDRAWN');
-CREATE TYPE job_type AS ENUM ('FULL_TIME','PART_TIME','CONTRACT','INTERNSHIP');
-CREATE TYPE experience_level AS ENUM ('ENTRY','JUNIOR','MID','SENIOR','LEAD','EXECUTIVE');
-CREATE TYPE job_status AS ENUM ('DRAFT','ACTIVE','PAUSED','CLOSED');
-CREATE TYPE application_source AS ENUM ('DIRECT','REFERRAL','LINKEDIN','NAUKRI','INTERNSHALA','OTHER');
-CREATE TYPE document_type AS ENUM ('RESUME','COVER_LETTER','OFFER_LETTER','ID_PROOF','OTHER');
-CREATE TYPE interview_status AS ENUM ('SCHEDULED','COMPLETED','CANCELLED','NO_SHOW','RESCHEDULED');
-CREATE TYPE interview_recommendation AS ENUM ('STRONG_YES','YES','NO','STRONG_NO');
-CREATE TYPE notification_type AS ENUM ('STAGE_CHANGE','INTERVIEW_SCHEDULED','OFFER_SENT','APPLICATION_RECEIVED','SCORECARD_SUBMITTED','REMINDER');
-
 CREATE TABLE companies (
     id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     name VARCHAR(255) NOT NULL,
@@ -28,7 +15,7 @@ CREATE TABLE users (
     password_hash VARCHAR(255) NOT NULL,
     full_name VARCHAR(255) NOT NULL,
     phone VARCHAR(50),
-    role user_role NOT NULL,
+    role VARCHAR(50) NOT NULL,
     company_id UUID REFERENCES companies(id) ON DELETE RESTRICT,
     avatar_url VARCHAR(1024),
     active BOOLEAN NOT NULL DEFAULT true,
@@ -45,12 +32,12 @@ CREATE TABLE job_postings (
     description TEXT,
     requirements TEXT,
     location VARCHAR(255),
-    job_type job_type,
-    experience_level experience_level,
+    job_type VARCHAR(50),
+    experience_level VARCHAR(50),
     salary_min NUMERIC(14,2),
     salary_max NUMERIC(14,2),
     currency VARCHAR(3) DEFAULT 'USD',
-    status job_status DEFAULT 'DRAFT',
+    status VARCHAR(50) DEFAULT 'DRAFT',
     department VARCHAR(255),
     skills_required TEXT[] NOT NULL DEFAULT '{}',
     created_by_user_id UUID REFERENCES users(id) ON DELETE SET NULL,
@@ -75,13 +62,13 @@ CREATE TABLE applications (
     id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     job_posting_id UUID NOT NULL REFERENCES job_postings(id) ON DELETE CASCADE,
     candidate_id UUID NOT NULL REFERENCES users(id) ON DELETE RESTRICT,
-    current_stage application_stage NOT NULL DEFAULT 'APPLIED',
+    current_stage VARCHAR(50) NOT NULL DEFAULT 'APPLIED',
     cover_letter TEXT,
     years_experience INT,
     current_salary NUMERIC(14,2),
     expected_salary NUMERIC(14,2),
     notice_period_days INT,
-    source application_source,
+    source VARCHAR(50),
     referral_by UUID REFERENCES users(id) ON DELETE SET NULL,
     recruiter_id UUID REFERENCES users(id) ON DELETE SET NULL,
     duplicate_of UUID REFERENCES applications(id) ON DELETE SET NULL,
@@ -96,8 +83,8 @@ CREATE TABLE applications (
 CREATE TABLE application_stage_history (
     id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     application_id UUID NOT NULL REFERENCES applications(id) ON DELETE CASCADE,
-    from_stage application_stage,
-    to_stage application_stage NOT NULL,
+    from_stage VARCHAR(50),
+    to_stage VARCHAR(50) NOT NULL,
     changed_by UUID NOT NULL REFERENCES users(id) ON DELETE RESTRICT,
     notes TEXT,
     created_at TIMESTAMPTZ NOT NULL DEFAULT now()
@@ -107,7 +94,7 @@ CREATE TABLE documents (
     id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     application_id UUID REFERENCES applications(id) ON DELETE CASCADE,
     user_id UUID REFERENCES users(id) ON DELETE CASCADE,
-    document_type document_type,
+    document_type VARCHAR(50),
     file_name VARCHAR(255),
     s3_key VARCHAR(1024),
     s3_url VARCHAR(2048),
@@ -121,11 +108,11 @@ CREATE TABLE interviews (
     id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     application_id UUID NOT NULL REFERENCES applications(id) ON DELETE CASCADE,
     scheduled_by UUID NOT NULL REFERENCES users(id) ON DELETE RESTRICT,
-    interview_type interview_type NOT NULL,
+    interview_type VARCHAR(50) NOT NULL,
     scheduled_at TIMESTAMPTZ NOT NULL,
     duration_minutes INT NOT NULL CHECK (duration_minutes > 0),
     location_or_link TEXT,
-    status interview_status NOT NULL DEFAULT 'SCHEDULED',
+    status VARCHAR(50) NOT NULL DEFAULT 'SCHEDULED',
     notes TEXT,
     meeting_link VARCHAR(1024),
     calendar_event_id VARCHAR(255),
@@ -154,7 +141,7 @@ CREATE TABLE interview_scorecards (
     culture_fit INT CHECK (culture_fit BETWEEN 1 AND 5),
     strengths TEXT,
     weaknesses TEXT,
-    recommendation interview_recommendation,
+    recommendation VARCHAR(50),
     notes TEXT,
     submitted_at TIMESTAMPTZ,
     created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
@@ -175,7 +162,7 @@ CREATE TABLE offers (
     bonus NUMERIC(14,2),
     equity VARCHAR(255),
     offer_letter_s3_key VARCHAR(1024),
-    status offer_status DEFAULT 'DRAFT',
+    status VARCHAR(50) DEFAULT 'DRAFT',
     valid_until DATE,
     sent_at TIMESTAMPTZ,
     responded_at TIMESTAMPTZ,
@@ -202,7 +189,7 @@ CREATE TABLE workflow_configurations (
 CREATE TABLE workflow_configuration_stages (
     workflow_configuration_id UUID NOT NULL REFERENCES workflow_configurations(id) ON DELETE CASCADE,
     stage_order INT NOT NULL,
-    stage application_stage NOT NULL,
+    stage VARCHAR(50) NOT NULL,
     PRIMARY KEY (workflow_configuration_id, stage_order)
 );
 
@@ -211,7 +198,7 @@ CREATE TABLE notifications (
     user_id UUID NOT NULL REFERENCES users(id) ON DELETE CASCADE,
     title VARCHAR(255) NOT NULL,
     message TEXT,
-    notification_type notification_type,
+    notification_type VARCHAR(50),
     reference_id UUID,
     reference_type VARCHAR(100),
     read BOOLEAN NOT NULL DEFAULT false,

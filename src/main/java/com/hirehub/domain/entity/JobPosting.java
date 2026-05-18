@@ -44,37 +44,48 @@ public class JobPosting extends AuditableEntity {
     @JoinColumn(name = "company_id", nullable = false)
     private Company company;
 
-    @Column(nullable = false)
+    @Column(name = "title", nullable = false)
     private String title;
 
-    @Column(columnDefinition = "text")
+    @Column(name = "description", columnDefinition = "text")
     private String description;
 
-    @Column(columnDefinition = "text")
+    @Column(name = "requirements", columnDefinition = "text")
     private String requirements;
 
+    @Column(name = "location")
     private String location;
 
     @Enumerated(EnumType.STRING)
+    @Column(name = "job_type")
     private JobType jobType;
 
     @Enumerated(EnumType.STRING)
+    @Column(name = "experience_level")
     private ExperienceLevel experienceLevel;
 
+    @Column(name = "salary_min")
     private BigDecimal salaryMin;
+
+    @Column(name = "salary_max")
     private BigDecimal salaryMax;
 
     @Builder.Default
-    @Column(length = 3)
+    @Column(name = "currency", length = 3)
     private String currency = "USD";
 
     @Enumerated(EnumType.STRING)
+    @Column(name = "status")
     private JobPostingStatus status;
 
+    @Column(name = "department")
     private String department;
 
     @ElementCollection
-    @CollectionTable(name = "job_posting_skills", joinColumns = @JoinColumn(name = "job_posting_id"))
+    @CollectionTable(
+            name = "job_posting_skills",
+            joinColumns = @JoinColumn(name = "job_posting_id")
+    )
     @Column(name = "skill")
     @Builder.Default
     private List<String> skillsRequired = new ArrayList<>();
@@ -91,12 +102,17 @@ public class JobPosting extends AuditableEntity {
     @JoinColumn(name = "workflow_configuration_id")
     private WorkflowConfiguration workflowConfiguration;
 
+    @Column(name = "posted_at")
     private Instant postedAt;
+
+    @Column(name = "closes_at")
     private Instant closesAt;
+
+    @Column(name = "max_applicants")
     private Integer maxApplicants;
 
     @Builder.Default
-    @Column(nullable = false)
+    @Column(name = "remote", nullable = false)
     private boolean remote = false;
 
     @OneToMany(mappedBy = "jobPosting")

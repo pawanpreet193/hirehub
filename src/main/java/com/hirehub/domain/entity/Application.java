@@ -46,18 +46,26 @@ public class Application extends AuditableEntity {
     private User candidate;
 
     @Enumerated(EnumType.STRING)
-    @Column(nullable = false)
+    @Column(name = "current_stage", nullable = false)
     private ApplicationStage currentStage;
 
-    @Column(columnDefinition = "text")
+    @Column(name = "cover_letter", columnDefinition = "text")
     private String coverLetter;
 
+    @Column(name = "years_experience")
     private Integer yearsExperience;
+
+    @Column(name = "current_salary")
     private BigDecimal currentSalary;
+
+    @Column(name = "expected_salary")
     private BigDecimal expectedSalary;
+
+    @Column(name = "notice_period_days")
     private Integer noticePeriodDays;
 
     @Enumerated(EnumType.STRING)
+    @Column(name = "source")
     private ApplicationSource source;
 
     @ManyToOne(fetch = FetchType.LAZY)
@@ -73,6 +81,7 @@ public class Application extends AuditableEntity {
     private Application duplicateOf;
 
     @Version
+    @Column(name = "version")
     private long version;
 
     @OneToMany(mappedBy = "application")

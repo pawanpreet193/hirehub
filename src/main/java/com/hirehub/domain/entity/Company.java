@@ -27,15 +27,20 @@ public class Company {
     @GeneratedValue
     private UUID id;
 
-    @Column(nullable = false)
+    @Column(name = "name", nullable = false)
     private String name;
 
+    @Column(name ="industry")
     private String industry;
+
+    @Column(name ="logo_url")
     private String logoUrl;
+
+    @Column(name ="website")
     private String website;
 
     @Builder.Default
-    @Column(nullable = false, updatable = false)
+    @Column(name = "created_at", nullable = false, updatable = false)
     private Instant createdAt = Instant.now();
 
     @OneToMany(mappedBy = "company")

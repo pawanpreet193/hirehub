@@ -43,21 +43,40 @@ public class Offer extends AuditableEntity {
     @JoinColumn(name = "created_by_user_id", nullable = false)
     private User createdByUser;
 
+    @Column(name = "designation")
     private String designation;
+
+    @Column(name = "department")
     private String department;
+
+    @Column(name = "joining_date")
     private LocalDate joiningDate;
+
+    @Column(name = "base_salary")
     private BigDecimal baseSalary;
+
+    @Column(name = "bonus")
     private BigDecimal bonus;
+
+    @Column(name = "equity")
     private String equity;
+
+    @Column(name = "offer_letter_s3_key")
     private String offerLetterS3Key;
 
     @Enumerated(EnumType.STRING)
+    @Column(name = "status")
     private OfferStatus status;
 
+    @Column(name = "valid_until")
     private LocalDate validUntil;
+
+    @Column(name = "sent_at")
     private Instant sentAt;
+
+    @Column(name = "responded_at")
     private Instant respondedAt;
 
-    @Column(columnDefinition = "text")
+    @Column(name = "candidate_notes", columnDefinition = "text")
     private String candidateNotes;
 }

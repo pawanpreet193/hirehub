@@ -42,27 +42,44 @@ public class InterviewScorecard extends AuditableEntity {
     @JoinColumn(name = "interviewer_id", nullable = false)
     private User interviewer;
 
-    @Min(1) @Max(5)
+    @Min(1)
+    @Max(5)
+    @Column(name = "overall_rating")
     private Integer overallRating;
-    @Min(1) @Max(5)
+
+    @Min(1)
+    @Max(5)
+    @Column(name = "technical_skills")
     private Integer technicalSkills;
-    @Min(1) @Max(5)
+
+    @Min(1)
+    @Max(5)
+    @Column(name = "communication")
     private Integer communication;
-    @Min(1) @Max(5)
+
+    @Min(1)
+    @Max(5)
+    @Column(name = "problem_solving")
     private Integer problemSolving;
-    @Min(1) @Max(5)
+
+    @Min(1)
+    @Max(5)
+    @Column(name = "culture_fit")
     private Integer cultureFit;
 
-    @Column(columnDefinition = "text")
+    @Column(name = "strengths", columnDefinition = "text")
     private String strengths;
-    @Column(columnDefinition = "text")
+
+    @Column(name = "weaknesses", columnDefinition = "text")
     private String weaknesses;
 
     @Enumerated(EnumType.STRING)
+    @Column(name = "recommendation")
     private InterviewRecommendation recommendation;
 
-    @Column(columnDefinition = "text")
+    @Column(name = "notes", columnDefinition = "text")
     private String notes;
 
+    @Column(name = "submitted_at")
     private Instant submittedAt;
 }

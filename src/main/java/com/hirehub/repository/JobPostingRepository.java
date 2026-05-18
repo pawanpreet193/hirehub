@@ -31,12 +31,15 @@ public interface JobPostingRepository extends JpaRepository<JobPosting, UUID> {
                                  Pageable pageable);
 
     @Query("""
-            select jp
-            from JobPosting jp
-            where jp.status = 'ACTIVE'
-              and (:q is null or lower(jp.title) like lower(concat('%', :q, '%'))
-                   or lower(jp.description) like lower(concat('%', :q, '%')))
-            order by jp.postedAt desc nulls last
-            """)
+        select jp
+        from JobPosting jp
+        where jp.status = 'ACTIVE'
+          and (
+                :q is null
+                or lower(jp.title) like concat('%', lower(cast(:q as string)), '%')
+                or lower(jp.description) like concat('%', lower(cast(:q as string)), '%')
+              )
+        order by jp.postedAt desc nulls last
+        """)
     List<JobPosting> browseActive(@Param("q") String q);
 }

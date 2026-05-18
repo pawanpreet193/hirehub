@@ -35,17 +35,18 @@ public class ApplicationStageHistory {
     private Application application;
 
     @Enumerated(EnumType.STRING)
+    @Column(name = "from_stage")
     private ApplicationStage fromStage;
 
     @Enumerated(EnumType.STRING)
-    @Column(nullable = false)
+    @Column(name = "to_stage", nullable = false)
     private ApplicationStage toStage;
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "changed_by", nullable = false)
     private User changedBy;
 
-    @Column(columnDefinition = "text")
+    @Column(name = "notes", columnDefinition = "text")
     private String notes;
 
     @Builder.Default

@@ -45,26 +45,29 @@ public class Interview extends AuditableEntity {
     private User scheduledBy;
 
     @Enumerated(EnumType.STRING)
-    @Column(nullable = false)
+    @Column(name = "interview_type", nullable = false)
     private InterviewType interviewType;
 
-    @Column(nullable = false)
+    @Column(name = "scheduled_at", nullable = false)
     private Instant scheduledAt;
 
-    @Column(nullable = false)
+    @Column(name = "duration_minutes", nullable = false)
     private Integer durationMinutes;
 
-    @Column(columnDefinition = "text")
+    @Column(name = "location_or_link", columnDefinition = "text")
     private String locationOrLink;
 
     @Enumerated(EnumType.STRING)
-    @Column(nullable = false)
+    @Column(name = "status", nullable = false)
     private InterviewStatus status;
 
-    @Column(columnDefinition = "text")
+    @Column(name = "notes", columnDefinition = "text")
     private String notes;
 
+    @Column(name = "meeting_link")
     private String meetingLink;
+
+    @Column(name = "calendar_event_id")
     private String calendarEventId;
 
     @OneToMany(mappedBy = "interview")

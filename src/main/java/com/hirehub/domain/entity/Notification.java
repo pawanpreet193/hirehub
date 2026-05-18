@@ -34,23 +34,27 @@ public class Notification {
     @JoinColumn(name = "user_id", nullable = false)
     private User user;
 
-    @Column(nullable = false)
+    @Column(name = "title", nullable = false)
     private String title;
 
-    @Column(columnDefinition = "text")
+    @Column(name = "message", columnDefinition = "text")
     private String message;
 
     @Enumerated(EnumType.STRING)
+    @Column(name = "notification_type")
     private NotificationType notificationType;
 
+    @Column(name = "reference_id")
     private UUID referenceId;
+
+    @Column(name = "reference_type")
     private String referenceType;
 
     @Builder.Default
-    @Column(nullable = false)
+    @Column(name = "read", nullable = false)
     private boolean read = false;
 
     @Builder.Default
-    @Column(nullable = false, updatable = false)
+    @Column(name = "created_at", nullable = false, updatable = false)
     private Instant createdAt = Instant.now();
 }

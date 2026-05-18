@@ -27,19 +27,19 @@ public class InterviewInterviewer {
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @MapsId("interviewId")
-    @JoinColumn(name = "interview_id")
+    @JoinColumn(name = "interview_id", nullable = false)
     private Interview interview;
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @MapsId("userId")
-    @JoinColumn(name = "user_id")
+    @JoinColumn(name = "user_id", nullable = false)
     private User user;
 
     @Builder.Default
-    @Column(nullable = false, updatable = false)
+    @Column(name = "assigned_at", nullable = false, updatable = false)
     private Instant assignedAt = Instant.now();
 
     @Builder.Default
-    @Column(nullable = false)
+    @Column(name = "lead", nullable = false)
     private boolean lead = false;
 }

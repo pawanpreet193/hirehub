@@ -1,4 +1,4 @@
 -------------------------------------------------------------------------------
 Test set: com.hirehub.service.OfferPdfServiceTest
 -------------------------------------------------------------------------------
-Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.425 s -- in com.hirehub.service.OfferPdfServiceTest
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.099 s -- in com.hirehub.service.OfferPdfServiceTest

@@ -41,13 +41,24 @@ public class Document {
     @Enumerated(EnumType.STRING)
     private DocumentType documentType;
 
-    private String fileName;
+
+    @Column(name = "s3_key")
     private String s3Key;
+
+    @Column(name = "s3_url")
     private String s3Url;
+
+    @Column(name = "file_name")
+    private String fileName;
+
+    @Column(name = "file_size_bytes")
     private Long fileSizeBytes;
+
+    @Column(name = "mime_type")
     private String mimeType;
 
+
     @Builder.Default
-    @Column(nullable = false, updatable = false)
+    @Column(name = "uploaded_at", nullable = false, updatable = false)
     private Instant uploadedAt = Instant.now();
 }

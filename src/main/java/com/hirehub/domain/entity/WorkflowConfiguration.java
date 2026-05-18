@@ -40,11 +40,14 @@ public class WorkflowConfiguration extends AuditableEntity {
     @JoinColumn(name = "company_id", nullable = false)
     private Company company;
 
-    @Column(nullable = false)
+    @Column(name = "name", nullable = false)
     private String name;
 
     @ElementCollection(targetClass = ApplicationStage.class)
-    @CollectionTable(name = "workflow_configuration_stages", joinColumns = @JoinColumn(name = "workflow_configuration_id"))
+    @CollectionTable(
+            name = "workflow_configuration_stages",
+            joinColumns = @JoinColumn(name = "workflow_configuration_id")
+    )
     @Enumerated(EnumType.STRING)
     @OrderColumn(name = "stage_order")
     @Column(name = "stage", nullable = false)
@@ -52,7 +55,7 @@ public class WorkflowConfiguration extends AuditableEntity {
     private List<ApplicationStage> stages = new ArrayList<>();
 
     @Builder.Default
-    @Column(nullable = false)
+    @Column(name = "default_configuration", nullable = false)
     private boolean defaultConfiguration = false;
 
     @ManyToOne(fetch = FetchType.LAZY)
