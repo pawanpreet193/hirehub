@@ -59,7 +59,7 @@ app:
     secret: ${JWT_SECRET:change-me-change-me-change-me-change-me-32}
     expiration-seconds: ${JWT_EXPIRATION_SECONDS:86400}
   aws:
-    region: ${AWS_REGION:us-east-1}
+    region: ${AWS_REGION:ap-south-1}
     s3-bucket: ${AWS_S3_BUCKET:hirehub-dev}
     ses-from-email: ${AWS_SES_FROM_EMAIL:no-reply@hirehub.local}
   redis:

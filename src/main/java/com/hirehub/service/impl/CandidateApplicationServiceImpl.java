@@ -1,6 +1,8 @@
 package com.hirehub.service.impl;
 
 import com.hirehub.domain.entity.Application;
+import com.hirehub.domain.entity.Interview;
+import com.hirehub.domain.entity.Offer;
 import com.hirehub.domain.enums.ApplicationStage;
 import com.hirehub.domain.enums.DocumentType;
 import com.hirehub.domain.enums.JobPostingStatus;
@@ -13,6 +15,7 @@ import com.hirehub.dto.hr.JobPostingDto;
 import com.hirehub.exception.ResourceNotFoundException;
 import com.hirehub.mapper.JobPostingMapper;
 import com.hirehub.repository.ApplicationRepository;
+import com.hirehub.repository.InterviewRepository;
 import com.hirehub.repository.JobPostingRepository;
 import com.hirehub.repository.OfferRepository;
 import com.hirehub.repository.UserRepository;
@@ -34,6 +37,7 @@ public class CandidateApplicationServiceImpl implements CandidateApplicationServ
     private final UserRepository userRepository;
     private final JobPostingRepository jobPostingRepository;
     private final ApplicationRepository applicationRepository;
+    private final InterviewRepository interviewRepository;
     private final OfferRepository offerRepository;
     private final DocumentService documentService;
     private final DuplicateCandidateService duplicateCandidateService;
@@ -103,9 +107,29 @@ public class CandidateApplicationServiceImpl implements CandidateApplicationServ
     }
 
     @Override
+    @Transactional(readOnly = true)
+    public List<Interview> myInterviews(UUID candidateId) {
+        return interviewRepository.findForCandidate(candidateId);
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<Offer> myOffers(UUID candidateId) {
+        return offerRepository.findForCandidate(candidateId);
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public Offer offerDetail(UUID candidateId, UUID offerId) {
+        return offerRepository.findForCandidateById(candidateId, offerId)
+                .orElseThrow(() -> new ResourceNotFoundException("Offer not found"));
+    }
+
+    @Override
     @Transactional
     public void acceptOffer(UUID candidateId, UUID offerId) {
-        var offer = offerRepository.findById(offerId).orElseThrow(() -> new ResourceNotFoundException("Offer not found"));
+        var offer = offerRepository.findForCandidateById(candidateId, offerId)
+                .orElseThrow(() -> new ResourceNotFoundException("Offer not found"));
         offer.setStatus(OfferStatus.ACCEPTED);
         offerRepository.save(offer);
     }
@@ -113,7 +137,8 @@ public class CandidateApplicationServiceImpl implements CandidateApplicationServ
     @Override
     @Transactional
     public void declineOffer(UUID candidateId, UUID offerId, String reason) {
-        var offer = offerRepository.findById(offerId).orElseThrow(() -> new ResourceNotFoundException("Offer not found"));
+        var offer = offerRepository.findForCandidateById(candidateId, offerId)
+                .orElseThrow(() -> new ResourceNotFoundException("Offer not found"));
         offer.setStatus(OfferStatus.DECLINED);
         offer.setCandidateNotes(reason);
         offerRepository.save(offer);

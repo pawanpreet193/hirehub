@@ -31,8 +31,10 @@ services:
       DATABASE_PASSWORD: hirehub
       REDIS_HOST: redis
       JWT_SECRET: change-me-change-me-change-me-change-me-32
-      AWS_REGION: us-east-1
+      AWS_REGION: ap-south-1
       AWS_S3_BUCKET: hirehub-dev
+    volumes:
+      - ~/.aws:/root/.aws:ro
     ports:
       - "8080:8080"
 volumes:

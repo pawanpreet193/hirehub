@@ -37,6 +37,18 @@ public interface InterviewRepository extends JpaRepository<Interview, UUID> {
     @Query("""
             select distinct i
             from Interview i
+            join fetch i.application a
+            join fetch a.jobPosting
+            left join fetch i.interviewers ii
+            left join fetch ii.user
+            where a.candidate.id = :candidateId
+            order by i.scheduledAt desc
+            """)
+    List<Interview> findForCandidate(@Param("candidateId") UUID candidateId);
+
+    @Query("""
+            select distinct i
+            from Interview i
             join i.interviewers ii
             join fetch i.application a
             join fetch a.candidate

@@ -75,17 +75,35 @@ public class CandidateController {
         return "candidate/applications/detail";
     }
 
+    @GetMapping("/interviews")
+    String interviews(@AuthenticationPrincipal AuthenticatedUserDetails user, Model model) {
+        model.addAttribute("interviews", candidateService.myInterviews(user.id()));
+        return "candidate/interviews/list";
+    }
+
+    @GetMapping("/offers")
+    String offers(@AuthenticationPrincipal AuthenticatedUserDetails user, Model model) {
+        model.addAttribute("offers", candidateService.myOffers(user.id()));
+        return "candidate/offers/list";
+    }
+
+    @GetMapping("/offers/{id}")
+    String offerDetail(@AuthenticationPrincipal AuthenticatedUserDetails user, @PathVariable UUID id, Model model) {
+        model.addAttribute("offer", candidateService.offerDetail(user.id(), id));
+        return "candidate/offers/view";
+    }
+
     @PostMapping("/offers/{id}/accept")
     String acceptOffer(@AuthenticationPrincipal AuthenticatedUserDetails user, @PathVariable UUID id, RedirectAttributes redirectAttributes) {
         candidateService.acceptOffer(user.id(), id);
         redirectAttributes.addFlashAttribute("success", "Offer accepted.");
-        return "redirect:/candidate/dashboard";
+        return "redirect:/candidate/offers";
     }
 
     @PostMapping("/offers/{id}/decline")
     String declineOffer(@AuthenticationPrincipal AuthenticatedUserDetails user, @PathVariable UUID id, @RequestParam(required = false) String reason, RedirectAttributes redirectAttributes) {
         candidateService.declineOffer(user.id(), id, reason);
         redirectAttributes.addFlashAttribute("success", "Offer declined.");
-        return "redirect:/candidate/dashboard";
+        return "redirect:/candidate/offers";
     }
 }

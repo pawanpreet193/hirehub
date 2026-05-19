@@ -20,6 +20,26 @@ public interface OfferRepository extends JpaRepository<Offer, UUID> {
             select o
             from Offer o
             join fetch o.application a
+            join fetch a.jobPosting
+            where a.candidate.id = :candidateId
+            order by o.createdAt desc
+            """)
+    List<Offer> findForCandidate(@Param("candidateId") UUID candidateId);
+
+    @Query("""
+            select o
+            from Offer o
+            join fetch o.application a
+            join fetch a.jobPosting
+            where o.id = :offerId
+              and a.candidate.id = :candidateId
+            """)
+    Optional<Offer> findForCandidateById(@Param("candidateId") UUID candidateId, @Param("offerId") UUID offerId);
+
+    @Query("""
+            select o
+            from Offer o
+            join fetch o.application a
             join fetch a.candidate
             join fetch a.jobPosting jp
             where jp.company.id = :companyId

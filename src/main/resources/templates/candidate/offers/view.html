@@ -1,2 +1,65 @@
-<!doctype html><html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" layout:decorate="~{layout/base}">
-<head><title>Offer</title></head><body><main layout:fragment="content"><section class="rounded-xl border bg-white p-6"><h1 class="text-2xl font-bold">Offer</h1><p class="mt-2 text-slate-600">Offer details and response actions appear here.</p></section></main></body></html>
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" layout:decorate="~{layout/base}">
+<head><title>Offer</title></head>
+<body>
+<main layout:fragment="content" class="space-y-6">
+    <a th:href="@{/candidate/offers}" class="text-sm font-semibold text-indigo-600">Back to offers</a>
+
+    <section class="rounded-xl border bg-white p-6">
+        <div class="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+            <div>
+                <p class="text-sm font-semibold uppercase tracking-wide text-indigo-600">Offer</p>
+                <h1 class="mt-2 text-3xl font-bold" th:text="${offer.application.jobPosting.title}">Job title</h1>
+                <p class="mt-2 text-slate-500" th:text="${offer.designation != null and !#strings.isEmpty(offer.designation) ? offer.designation : 'Designation pending'}">Designation</p>
+            </div>
+            <span class="self-start rounded-full bg-slate-100 px-3 py-1 text-xs font-bold text-slate-700" th:text="${offer.status}">SENT</span>
+        </div>
+
+        <dl class="mt-6 grid gap-5 text-sm md:grid-cols-3">
+            <div>
+                <dt class="font-semibold text-slate-500">Department</dt>
+                <dd class="mt-1 font-semibold text-slate-900" th:text="${offer.department != null and !#strings.isEmpty(offer.department) ? offer.department : 'Not specified'}">Department</dd>
+            </div>
+            <div>
+                <dt class="font-semibold text-slate-500">Joining date</dt>
+                <dd class="mt-1 font-semibold text-slate-900" th:text="${offer.joiningDate != null ? offer.joiningDate : 'To be confirmed'}">Joining date</dd>
+            </div>
+            <div>
+                <dt class="font-semibold text-slate-500">Valid until</dt>
+                <dd class="mt-1 font-semibold text-slate-900" th:text="${offer.validUntil != null ? offer.validUntil : 'No expiry set'}">Valid until</dd>
+            </div>
+            <div>
+                <dt class="font-semibold text-slate-500">Base salary</dt>
+                <dd class="mt-1 font-semibold text-slate-900" th:text="${offer.baseSalary != null ? offer.baseSalary : 'Not specified'}">Salary</dd>
+            </div>
+            <div>
+                <dt class="font-semibold text-slate-500">Bonus</dt>
+                <dd class="mt-1 font-semibold text-slate-900" th:text="${offer.bonus != null ? offer.bonus : 'Not specified'}">Bonus</dd>
+            </div>
+            <div>
+                <dt class="font-semibold text-slate-500">Equity</dt>
+                <dd class="mt-1 font-semibold text-slate-900" th:text="${offer.equity != null and !#strings.isEmpty(offer.equity) ? offer.equity : 'Not specified'}">Equity</dd>
+            </div>
+        </dl>
+    </section>
+
+    <section class="rounded-xl border bg-white p-6" th:if="${offer.status != null and offer.status.name() == 'SENT'}">
+        <h2 class="text-lg font-bold">Respond to offer</h2>
+        <div class="mt-4 flex flex-wrap gap-3">
+            <form th:action="@{/candidate/offers/{id}/accept(id=${offer.id})}" method="post">
+                <button class="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white" type="submit">Accept offer</button>
+            </form>
+            <form th:action="@{/candidate/offers/{id}/decline(id=${offer.id})}" method="post" class="flex flex-col gap-3 sm:flex-row">
+                <input name="reason" class="rounded-lg border px-3 py-2 text-sm" placeholder="Optional reason">
+                <button class="rounded-lg border border-slate-300 px-4 py-2 text-sm font-semibold" type="submit">Decline</button>
+            </form>
+        </div>
+    </section>
+
+    <section class="rounded-xl border bg-white p-6" th:if="${offer.candidateNotes != null and !#strings.isEmpty(offer.candidateNotes)}">
+        <h2 class="text-lg font-bold">Your notes</h2>
+        <p class="mt-2 text-sm text-slate-600" th:text="${offer.candidateNotes}">Notes</p>
+    </section>
+</main>
+</body>
+</html>

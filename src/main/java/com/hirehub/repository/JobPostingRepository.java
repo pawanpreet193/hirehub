@@ -20,8 +20,8 @@ public interface JobPostingRepository extends JpaRepository<JobPosting, UUID> {
             from JobPosting jp
             where jp.company.id = :companyId
               and (:status is null or jp.status = :status)
-              and (:department is null or lower(jp.department) like lower(concat('%', :department, '%')))
-              and (:location is null or lower(jp.location) like lower(concat('%', :location, '%')))
+              and (:department is null or lower(jp.department) like concat('%', lower(cast(:department as string)), '%'))
+              and (:location is null or lower(jp.location) like concat('%', lower(cast(:location as string)), '%'))
             order by jp.createdAt desc
             """)
     Page<JobPosting> searchForHr(@Param("companyId") UUID companyId,
