@@ -14,6 +14,7 @@ public interface JobPostingRepository extends JpaRepository<JobPosting, UUID> {
     Page<JobPosting> findByCompanyIdAndStatus(UUID companyId, JobPostingStatus status, Pageable pageable);
     long countByCompanyIdAndStatus(UUID companyId, JobPostingStatus status);
     long countByHiringManagerId(UUID hiringManagerId);
+    List<JobPosting> findByHiringManagerIdOrderByCreatedAtDesc(UUID hiringManagerId);
 
     @Query("""
             select jp

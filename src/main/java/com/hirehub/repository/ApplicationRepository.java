@@ -14,6 +14,7 @@ public interface ApplicationRepository extends JpaRepository<Application, UUID> 
     boolean existsByJobPostingIdAndCandidateId(UUID jobPostingId, UUID candidateId);
     List<Application> findByCandidateIdOrderByCreatedAtDesc(UUID candidateId);
     List<Application> findByRecruiterIdOrderByCreatedAtDesc(UUID recruiterId);
+    long countByJobPostingHiringManagerId(UUID hiringManagerId);
     long countByRecruiterId(UUID recruiterId);
     long countByJobPostingCompanyIdAndCreatedAtBetween(UUID companyId, Instant start, Instant end);
 
@@ -32,8 +33,8 @@ public interface ApplicationRepository extends JpaRepository<Application, UUID> 
               and (:jobId is null or jp.id = :jobId)
               and (:stage is null or a.currentStage = :stage)
               and (:recruiterId is null or r.id = :recruiterId)
-              and (:from is null or a.createdAt >= :from)
-              and (:to is null or a.createdAt <= :to)
+              and a.createdAt >= :from
+              and a.createdAt <= :to
             order by a.createdAt desc
             """)
     List<Application> searchForHr(@Param("companyId") UUID companyId,
@@ -42,6 +43,28 @@ public interface ApplicationRepository extends JpaRepository<Application, UUID> 
                                   @Param("recruiterId") UUID recruiterId,
                                   @Param("from") Instant from,
                                   @Param("to") Instant to);
+
+    @Query("""
+            select a
+            from Application a
+            join fetch a.candidate c
+            join fetch a.jobPosting jp
+            left join fetch a.recruiter r
+            where jp.company.id = :companyId
+            order by a.createdAt desc
+            """)
+    List<Application> findForCompany(@Param("companyId") UUID companyId);
+
+    @Query("""
+            select a
+            from Application a
+            join fetch a.candidate c
+            join fetch a.jobPosting jp
+            left join fetch a.recruiter r
+            where jp.hiringManager.id = :hiringManagerId
+            order by a.createdAt desc
+            """)
+    List<Application> findForHiringManager(@Param("hiringManagerId") UUID hiringManagerId);
 
     @Query("""
             select a

@@ -20,6 +20,8 @@ import com.hirehub.service.JobPostingService;
 import java.math.BigDecimal;
 import java.time.Instant;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.time.ZoneId;
 import java.time.ZoneOffset;
 import java.util.EnumMap;
 import java.util.List;
@@ -142,7 +144,7 @@ public class JobPostingServiceImpl implements JobPostingService {
         job.setRequirements(request.requirements());
         job.setSkillsRequired(request.skills());
         job.setMaxApplicants(request.maxApplicants());
-        job.setClosesAt(request.closesAt());
+        job.setClosesAt(toInstant(request.closesAt()));
         job.setRemote(request.remote());
         if (request.hiringManagerId() != null) {
             job.setHiringManager(userRepository.findById(request.hiringManagerId()).orElse(null));
@@ -150,7 +152,8 @@ public class JobPostingServiceImpl implements JobPostingService {
     }
 
     private void validate(CreateJobPostingRequest request) {
-        if (request.closesAt() != null && request.closesAt().isBefore(Instant.now())) {
+        Instant closesAt = toInstant(request.closesAt());
+        if (closesAt != null && closesAt.isBefore(Instant.now())) {
             throw new IllegalArgumentException("Closing date must be in the future");
         }
         if (request.salaryMin() != null && request.salaryMax() != null && request.salaryMin().compareTo(request.salaryMax()) > 0) {
@@ -165,5 +168,9 @@ public class JobPostingServiceImpl implements JobPostingService {
 
     private String blankToNull(String value) {
         return value == null || value.isBlank() ? null : value;
+    }
+
+    private Instant toInstant(LocalDateTime value) {
+        return value == null ? null : value.atZone(ZoneId.systemDefault()).toInstant();
     }
 }

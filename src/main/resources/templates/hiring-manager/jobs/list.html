@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" layout:decorate="~{layout/base}">
+<head><title>Assigned Jobs</title></head>
+<body>
+<main layout:fragment="content" class="space-y-6">
+    <div>
+        <p class="text-sm font-semibold uppercase tracking-wide text-indigo-600">Hiring manager</p>
+        <h1 class="mt-2 text-3xl font-bold">Assigned jobs</h1>
+    </div>
+
+    <section class="grid gap-4 lg:grid-cols-2">
+        <article th:if="${#lists.isEmpty(jobs)}" class="rounded-xl border bg-white p-6 text-sm text-slate-500">No jobs assigned yet.</article>
+        <article th:each="job : ${jobs}" class="rounded-xl border bg-white p-6">
+            <div class="flex items-start justify-between gap-4">
+                <div>
+                    <h2 class="text-xl font-bold" th:text="${job.title}">Job title</h2>
+                    <p class="mt-1 text-sm text-slate-500" th:text="${job.department + ' · ' + job.location}">Department</p>
+                </div>
+                <span class="stage-pill stage-screening" th:text="${job.status}">ACTIVE</span>
+            </div>
+            <p class="mt-4 text-sm text-slate-600" th:text="${job.description}">Description</p>
+            <div class="mt-4 flex flex-wrap gap-2">
+                <span th:each="skill : ${job.skillsRequired}" class="rounded-full bg-slate-100 px-2 py-1 text-xs font-semibold" th:text="${skill}">Skill</span>
+            </div>
+        </article>
+    </section>
+</main>
+</body>
+</html>

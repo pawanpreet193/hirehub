@@ -9,6 +9,12 @@
     </div>
     <form th:action="${edit} ? @{/hr/jobs/{id}(id=${jobId})} : @{/hr/jobs}" th:method="${edit} ? 'put' : 'post'" th:object="${jobRequest}" class="grid gap-6 lg:grid-cols-[1fr_320px]">
         <section class="space-y-6">
+            <div th:if="${#fields.hasAnyErrors()}" class="rounded-xl border border-rose-200 bg-rose-50 p-4 text-sm text-rose-700">
+                <p class="font-semibold">Please fix the highlighted fields.</p>
+                <ul class="mt-2 list-disc space-y-1 pl-5">
+                    <li th:each="error : ${#fields.errors('*')}" th:text="${error}">Validation error</li>
+                </ul>
+            </div>
             <div class="rounded-xl border border-slate-200 bg-white p-6">
                 <h2 class="text-lg font-bold">Basic Info</h2>
                 <div class="mt-5 grid gap-4 sm:grid-cols-2">

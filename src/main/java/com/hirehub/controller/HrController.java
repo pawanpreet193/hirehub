@@ -7,6 +7,8 @@ import com.hirehub.dto.hr.CreateJobPostingRequest;
 import com.hirehub.security.AuthenticatedUserDetails;
 import com.hirehub.service.JobPostingService;
 import jakarta.validation.Valid;
+import java.time.LocalDateTime;
+import java.time.ZoneId;
 import java.util.UUID;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.PageRequest;
@@ -56,7 +58,7 @@ public class HrController {
 
     @GetMapping("/jobs/new")
     String newJob(Model model) {
-        populateForm(model, new CreateJobPostingRequest("", "", "", JobType.FULL_TIME, ExperienceLevel.MID, null, null, "USD", JobPostingStatus.DRAFT, "", "", "", 100, null, null, false), false);
+        populateForm(model, new CreateJobPostingRequest("", "", "", JobType.FULL_TIME, ExperienceLevel.MID, null, null, "USD", JobPostingStatus.ACTIVE, "", "", "", 100, null, null, false), false);
         return "hr/jobs/form";
     }
 
@@ -81,7 +83,7 @@ public class HrController {
         populateForm(model, new CreateJobPostingRequest(
                 job.title(), job.department(), job.location(), job.jobType(), job.experienceLevel(),
                 job.salaryMin(), job.salaryMax(), job.currency(), job.status(), "", "",
-                String.join(", ", job.skillsRequired()), null, job.closesAt(), null, job.remote()), true);
+                String.join(", ", job.skillsRequired()), null, toLocalDateTime(job.closesAt()), null, job.remote()), true);
         model.addAttribute("jobId", id);
         return "hr/jobs/form";
     }
@@ -122,5 +124,9 @@ public class HrController {
         model.addAttribute("jobTypes", JobType.values());
         model.addAttribute("experienceLevels", ExperienceLevel.values());
         model.addAttribute("statuses", JobPostingStatus.values());
+    }
+
+    private LocalDateTime toLocalDateTime(java.time.Instant instant) {
+        return instant == null ? null : LocalDateTime.ofInstant(instant, ZoneId.systemDefault());
     }
 }

@@ -8,6 +8,7 @@ com\hirehub\dto\app\ApplicationDetailDto.class
 com\hirehub\domain\entity\Offer$OfferBuilder.class
 com\hirehub\service\ResumeParserService$ParsedResume.class
 com\hirehub\domain\entity\InterviewScorecard.class
+com\hirehub\controller\HrAdministrationController.class
 com\hirehub\controller\ScorecardController.class
 com\hirehub\domain\enums\Role.class
 com\hirehub\repository\DocumentRepository.class
@@ -27,7 +28,6 @@ com\hirehub\domain\entity\Notification.class
 com\hirehub\dto\analytics\ChartDataDto.class
 com\hirehub\exception\ResourceNotFoundException.class
 com\hirehub\domain\entity\Notification$NotificationBuilder.class
-com\hirehub\controller\DashboardPlaceholderController.class
 com\hirehub\service\impl\NotificationServiceImpl.class
 com\hirehub\config\CorrelationIdFilter.class
 com\hirehub\service\CandidateSearchService.class
@@ -68,6 +68,7 @@ com\hirehub\domain\entity\AuditableEntity.class
 com\hirehub\domain\entity\JobPosting$JobPostingBuilder.class
 com\hirehub\dto\scorecard\SubmitScorecardRequest.class
 com\hirehub\config\RedisConfig.class
+com\hirehub\controller\HiringManagerController.class
 com\hirehub\service\EmailService.class
 com\hirehub\service\impl\ApplicationManagementServiceImpl.class
 com\hirehub\service\OfferPdfService.class

@@ -38,7 +38,7 @@ public class InterviewController {
         model.addAttribute("interviews", interviewService.list(user.companyId(), user.id()));
         model.addAttribute("types", InterviewType.values());
         model.addAttribute("interviewers", userRepository.findByCompanyIdAndRole(user.companyId(), Role.INTERVIEWER));
-        model.addAttribute("applications", applicationRepository.searchForHr(user.companyId(), null, null, null, null, null));
+        model.addAttribute("applications", applicationRepository.findForCompany(user.companyId()));
         return "interviews/list";
     }
 
@@ -47,7 +47,7 @@ public class InterviewController {
         model.addAttribute("interviews", interviewService.list(user.companyId(), user.id()));
         model.addAttribute("types", InterviewType.values());
         model.addAttribute("interviewers", userRepository.findByCompanyIdAndRole(user.companyId(), Role.INTERVIEWER));
-        model.addAttribute("applications", applicationRepository.searchForHr(user.companyId(), null, null, null, null, null));
+        model.addAttribute("applications", applicationRepository.findForCompany(user.companyId()));
         return "interviews/calendar";
     }
 

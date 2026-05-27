@@ -29,6 +29,7 @@ C:\Users\pawan\Documents\Codex\2026-05-16\multi-role-recruitment-hiring-workflow
 C:\Users\pawan\Documents\Codex\2026-05-16\multi-role-recruitment-hiring-workflow-platform\src\main\java\com\hirehub\repository\DocumentRepository.java
 C:\Users\pawan\Documents\Codex\2026-05-16\multi-role-recruitment-hiring-workflow-platform\src\main\java\com\hirehub\service\impl\ScorecardServiceImpl.java
 C:\Users\pawan\Documents\Codex\2026-05-16\multi-role-recruitment-hiring-workflow-platform\src\main\java\com\hirehub\dto\offer\CreateOfferRequest.java
+C:\Users\pawan\Documents\Codex\2026-05-16\multi-role-recruitment-hiring-workflow-platform\src\main\java\com\hirehub\controller\HiringManagerController.java
 C:\Users\pawan\Documents\Codex\2026-05-16\multi-role-recruitment-hiring-workflow-platform\src\main\java\com\hirehub\domain\entity\Document.java
 C:\Users\pawan\Documents\Codex\2026-05-16\multi-role-recruitment-hiring-workflow-platform\src\main\java\com\hirehub\dto\hr\HrDashboardDto.java
 C:\Users\pawan\Documents\Codex\2026-05-16\multi-role-recruitment-hiring-workflow-platform\src\main\java\com\hirehub\repository\WorkflowConfigurationRepository.java
@@ -46,6 +47,7 @@ C:\Users\pawan\Documents\Codex\2026-05-16\multi-role-recruitment-hiring-workflow
 C:\Users\pawan\Documents\Codex\2026-05-16\multi-role-recruitment-hiring-workflow-platform\src\main\java\com\hirehub\dto\recruiter\CandidateProfileDto.java
 C:\Users\pawan\Documents\Codex\2026-05-16\multi-role-recruitment-hiring-workflow-platform\src\main\java\com\hirehub\service\DuplicateCandidateService.java
 C:\Users\pawan\Documents\Codex\2026-05-16\multi-role-recruitment-hiring-workflow-platform\src\main\java\com\hirehub\exception\GlobalExceptionHandler.java
+C:\Users\pawan\Documents\Codex\2026-05-16\multi-role-recruitment-hiring-workflow-platform\src\main\java\com\hirehub\controller\HrAdministrationController.java
 C:\Users\pawan\Documents\Codex\2026-05-16\multi-role-recruitment-hiring-workflow-platform\src\main\java\com\hirehub\security\JwtUtil.java
 C:\Users\pawan\Documents\Codex\2026-05-16\multi-role-recruitment-hiring-workflow-platform\src\main\java\com\hirehub\dto\UserSummaryDto.java
 C:\Users\pawan\Documents\Codex\2026-05-16\multi-role-recruitment-hiring-workflow-platform\src\main\java\com\hirehub\domain\entity\InterviewInterviewerId.java
@@ -125,7 +127,6 @@ C:\Users\pawan\Documents\Codex\2026-05-16\multi-role-recruitment-hiring-workflow
 C:\Users\pawan\Documents\Codex\2026-05-16\multi-role-recruitment-hiring-workflow-platform\src\main\java\com\hirehub\dto\recruiter\CandidateCardDto.java
 C:\Users\pawan\Documents\Codex\2026-05-16\multi-role-recruitment-hiring-workflow-platform\src\main\java\com\hirehub\dto\recruiter\SearchCandidatesRequest.java
 C:\Users\pawan\Documents\Codex\2026-05-16\multi-role-recruitment-hiring-workflow-platform\src\main\java\com\hirehub\service\impl\OfferPdfServiceImpl.java
-C:\Users\pawan\Documents\Codex\2026-05-16\multi-role-recruitment-hiring-workflow-platform\src\main\java\com\hirehub\controller\DashboardPlaceholderController.java
 C:\Users\pawan\Documents\Codex\2026-05-16\multi-role-recruitment-hiring-workflow-platform\src\main\java\com\hirehub\service\InterviewService.java
 C:\Users\pawan\Documents\Codex\2026-05-16\multi-role-recruitment-hiring-workflow-platform\src\main\java\com\hirehub\controller\OfferController.java
 C:\Users\pawan\Documents\Codex\2026-05-16\multi-role-recruitment-hiring-workflow-platform\src\main\java\com\hirehub\mapper\JobPostingMapper.java

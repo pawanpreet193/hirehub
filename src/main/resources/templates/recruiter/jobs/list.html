@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" layout:decorate="~{layout/base}">
+<head><title>My Job Postings</title></head>
+<body>
+<main layout:fragment="content" class="space-y-6">
+    <div>
+        <p class="text-sm font-semibold uppercase tracking-wide text-indigo-600">Recruiter</p>
+        <h1 class="mt-2 text-3xl font-bold">My job postings</h1>
+    </div>
+
+    <form th:action="@{/recruiter/jobs}" method="get" class="grid gap-3 rounded-xl border border-slate-200 bg-white p-4 sm:grid-cols-4">
+        <select name="status" class="rounded-lg border border-slate-300 px-3 py-2">
+            <option value="">All statuses</option>
+            <option th:each="status : ${statuses}" th:value="${status}" th:selected="${status == selectedStatus}" th:text="${status}"></option>
+        </select>
+        <input name="department" th:value="${department}" placeholder="Department" class="rounded-lg border border-slate-300 px-3 py-2">
+        <input name="location" th:value="${location}" placeholder="Location" class="rounded-lg border border-slate-300 px-3 py-2">
+        <button class="rounded-lg bg-slate-900 px-4 py-2 font-semibold text-white">Filter</button>
+    </form>
+
+    <section class="overflow-hidden rounded-xl border border-slate-200 bg-white">
+        <div class="overflow-x-auto">
+            <table class="min-w-full divide-y divide-slate-200 text-sm">
+                <thead class="bg-slate-50 text-left text-xs font-semibold uppercase tracking-wide text-slate-500">
+                <tr>
+                    <th class="px-6 py-3">Title</th>
+                    <th class="px-6 py-3">Department</th>
+                    <th class="px-6 py-3">Location</th>
+                    <th class="px-6 py-3">Status</th>
+                    <th class="px-6 py-3">Applications</th>
+                    <th class="px-6 py-3">Posted Date</th>
+                </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                <tr th:each="job : ${jobs.content}">
+                    <td class="px-6 py-4 font-semibold" th:text="${job.title()}">Title</td>
+                    <td class="px-6 py-4" th:text="${job.department()}">Department</td>
+                    <td class="px-6 py-4" th:text="${job.location()}">Location</td>
+                    <td class="px-6 py-4"><span class="stage-pill" th:classappend="${job.status().name() == 'ACTIVE' ? ' stage-hired' : job.status().name() == 'CLOSED' ? ' stage-rejected' : ' stage-applied'}" th:text="${job.status()}">ACTIVE</span></td>
+                    <td class="px-6 py-4" th:text="${job.applicationCount()}">0</td>
+                    <td class="px-6 py-4" th:text="${job.postedAt() != null ? job.postedAt() : 'Not posted'}">Date</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="flex items-center justify-between border-t border-slate-200 px-6 py-4 text-sm">
+            <span th:text="'Page ' + (${jobs.number} + 1) + ' of ' + ${jobs.totalPages == 0 ? 1 : jobs.totalPages}">Page</span>
+            <div class="flex gap-2">
+                <a th:if="${jobs.hasPrevious()}" th:href="@{/recruiter/jobs(page=${jobs.number - 1},status=${selectedStatus},department=${department},location=${location})}" class="rounded-lg border px-3 py-2">Previous</a>
+                <a th:if="${jobs.hasNext()}" th:href="@{/recruiter/jobs(page=${jobs.number + 1},status=${selectedStatus},department=${department},location=${location})}" class="rounded-lg border px-3 py-2">Next</a>
+            </div>
+        </div>
+    </section>
+</main>
+</body>
+</html>

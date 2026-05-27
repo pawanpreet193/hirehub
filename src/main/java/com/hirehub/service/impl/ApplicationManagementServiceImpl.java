@@ -35,7 +35,9 @@ public class ApplicationManagementServiceImpl implements ApplicationManagementSe
     @Override
     @Transactional(readOnly = true)
     public Map<ApplicationStage, List<ApplicationSummaryDto>> listForKanban(UUID companyId, UUID jobId, ApplicationStage stage, UUID recruiterId, Instant from, Instant to) {
-        Map<ApplicationStage, List<ApplicationSummaryDto>> grouped = applicationRepository.searchForHr(companyId, jobId, stage, recruiterId, from, to)
+        Instant fromDate = from == null ? Instant.EPOCH : from;
+        Instant toDate = to == null ? Instant.parse("9999-12-31T23:59:59Z") : to;
+        Map<ApplicationStage, List<ApplicationSummaryDto>> grouped = applicationRepository.searchForHr(companyId, jobId, stage, recruiterId, fromDate, toDate)
                 .stream()
                 .map(this::summary)
                 .collect(Collectors.groupingBy(ApplicationSummaryDto::currentStage, () -> new EnumMap<>(ApplicationStage.class), Collectors.toList()));

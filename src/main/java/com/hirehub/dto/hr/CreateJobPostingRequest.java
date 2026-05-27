@@ -6,7 +6,7 @@ import com.hirehub.domain.enums.JobType;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import java.math.BigDecimal;
-import java.time.Instant;
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
@@ -25,7 +25,7 @@ public record CreateJobPostingRequest(
         String requirements,
         String skillsCsv,
         Integer maxApplicants,
-        Instant closesAt,
+        LocalDateTime closesAt,
         UUID hiringManagerId,
         boolean remote) {
 
